@@ -1,0 +1,229 @@
+
+<style>
+  .root { padding: 1rem 0; font-family: var(--font-sans); color: var(--color-text-primary); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab { padding: 8px 16px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; cursor: pointer; font-size: 14px; color: var(--color-text-secondary); transition: all 0.15s; }
+  .tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .card-title { font-size: 15px; font-weight: 500; margin: 0 0 6px; }
+  .card-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0 0 12px; line-height: 1.6; }
+  .badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: var(--border-radius-md); margin-bottom: 10px; }
+  .b-purple { background: #EEEDFE; color: #3C3489; }
+  .b-teal { background: #E1F5EE; color: #085041; }
+  .b-amber { background: #FAEEDA; color: #633806; }
+  .b-coral { background: #FAECE7; color: #712B13; }
+  .b-pink { background: #FBEAF0; color: #72243E; }
+  .step { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+  .step-num { min-width: 26px; height: 26px; border-radius: 50%; background: var(--color-background-secondary); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: var(--color-text-secondary); flex-shrink: 0; }
+  .step-text { font-size: 14px; line-height: 1.6; color: var(--color-text-primary); }
+  .step-text strong { font-weight: 500; }
+  .script-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; margin-top: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .script { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 16px; font-size: 14px; line-height: 1.7; color: var(--color-text-primary); border-left: 2px solid #D4537E; margin-bottom: 4px; }
+  .ask-btn { width: 100%; margin-top: 1rem; padding: 10px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; cursor: pointer; font-size: 14px; color: var(--color-text-secondary); }
+  .ask-btn:hover { background: var(--color-background-secondary); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 1rem; }
+  .metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; }
+  .metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .metric-val { font-size: 22px; font-weight: 500; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bar-day { font-size: 13px; color: var(--color-text-secondary); min-width: 32px; }
+  .bar-bg { flex: 1; height: 8px; background: var(--color-background-secondary); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; background: #D4537E; transition: width 0.3s; }
+  .bar-num { font-size: 13px; min-width: 20px; text-align: right; color: var(--color-text-secondary); }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 14px; cursor: pointer; }
+  .checklist li:last-child { border-bottom: none; }
+  .chk { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--color-border-secondary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+  .chk.done { background: #D4537E; border-color: #D4537E; }
+  .chk.done::after { content: '✓'; font-size: 11px; color: white; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .rule-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 14px; }
+  .rule-row:last-child { border-bottom: none; }
+  .rule-icon { font-size: 18px; flex-shrink: 0; }
+  .rule-text { line-height: 1.6; }
+  .rule-text strong { font-weight: 500; }
+</style>
+
+<div class="root">
+  <h2 class="sr-only">Dating confidence framework — gym, DMs, and everyday life</h2>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('mindset', event)">Mindset</button>
+    <button class="tab" onclick="switchTab('gym', event)">Gym</button>
+    <button class="tab" onclick="switchTab('dms', event)">DMs</button>
+    <button class="tab" onclick="switchTab('public', event)">In public</button>
+    <button class="tab" onclick="switchTab('tracker', event)">Tracker</button>
+  </div>
+
+  <div id="tab-mindset" class="section active">
+    <div class="card">
+      <span class="badge b-pink">The core shift</span>
+      <p class="card-title">Stop trying to impress. Start trying to connect.</p>
+      <p class="card-sub">When you walk up trying to impress, your energy is needy — she can feel it immediately. When you walk up genuinely curious about her, the energy is completely different. Confidence isn't about having the perfect line. It's about not needing her approval to feel okay.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge b-purple">The 3 things that actually attract</span>
+      <div class="rule-row"><div class="rule-icon"><i class="ti ti-eye" aria-hidden="true"></i></div><div class="rule-text"><strong>Presence</strong> — you're fully in the conversation, not in your head rehearsing</div></div>
+      <div class="rule-row"><div class="rule-icon"><i class="ti ti-mood-smile" aria-hidden="true"></i></div><div class="rule-text"><strong>Lightness</strong> — you're enjoying the interaction regardless of outcome</div></div>
+      <div class="rule-row"><div class="rule-icon"><i class="ti ti-arrow-right" aria-hidden="true"></i></div><div class="rule-text"><strong>Direction</strong> — you lead the conversation, you ask for what you want clearly</div></div>
+    </div>
+
+    <div class="card">
+      <span class="badge b-amber">Before you approach — run this mental check</span>
+      <div class="step"><div class="step-num">1</div><div class="step-text">"I'm just going to say hi — worst case it's a 30-second conversation"</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">"My value doesn't change based on how this goes"</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Take one breath, then move within 3 seconds — no more thinking</div></div>
+    </div>
+
+    <button class="ask-btn" onclick="sendPrompt('How do I actually build unshakeable confidence with women over time?')">How to build this long term ↗</button>
+  </div>
+
+  <div id="tab-gym" class="section">
+    <div class="card">
+      <span class="badge b-coral">The gym is a special case</span>
+      <p class="card-title">Most guys get this wrong</p>
+      <p class="card-sub">The gym is her sanctuary too. She's there to train, not to be hit on constantly. The guys who win here are the ones who build familiarity over time — not the ones who pounce on day one.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge b-purple">The slow build method</span>
+      <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Week 1:</strong> Eye contact + a nod or smile. That's it. Don't speak yet.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Week 2:</strong> One casual comment — about the workout, equipment, anything neutral</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Week 3:</strong> Actual short conversation. Learn her name. Then go back to training.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Week 4+:</strong> You're already familiar — asking for her number is natural, not random</div></div>
+      <p class="card-sub" style="margin-top:10px;">The slow build removes all the awkwardness because you're not a stranger anymore.</p>
+    </div>
+
+    <div class="script-label">If you want to be direct on day one</div>
+    <div class="script">"Hey I know this is a little random but I think you're cute and I'd kick myself if I didn't say something. I'm Bhavan — what's your name?"</div>
+    <p style="font-size:13px; color:var(--color-text-secondary); margin-top:6px; line-height:1.6;">Direct works when delivered calmly with a smile. Never apologize for approaching. Keep it short, introduce yourself, then let her respond.</p>
+
+    <div class="script-label">Asking for the number</div>
+    <div class="script">"Hey we should hang out sometime outside of this place — what's your Instagram?" or "Let me get your number."</div>
+    <p style="font-size:13px; color:var(--color-text-secondary); margin-top:6px; line-height:1.6;">Don't ask "can I have your number?" — that's asking permission. Just make the move confidently.</p>
+
+    <button class="ask-btn" onclick="sendPrompt('Give me more gym approach scenarios and how to handle if she seems uninterested')">Handle the tricky scenarios ↗</button>
+  </div>
+
+  <div id="tab-dms" class="section">
+    <div class="card">
+      <span class="badge b-pink">DM rules — non-negotiable</span>
+      <div class="rule-row"><div class="rule-icon"><i class="ti ti-x" aria-hidden="true"></i></div><div class="rule-text"><strong>Never</strong> open with a compliment on her looks</div></div>
+      <div class="rule-row"><div class="rule-icon"><i class="ti ti-x" aria-hidden="true"></i></div><div class="rule-text"><strong>Never</strong> send a wall of text first message</div></div>
+      <div class="rule-row"><div class="rule-icon"><i class="ti ti-x" aria-hidden="true"></i></div><div class="rule-text"><strong>Never</strong> double text if she hasn't replied in under 24 hours</div></div>
+      <div class="rule-row"><div class="rule-icon"><i class="ti ti-check" aria-hidden="true"></i></div><div class="rule-text"><strong>Always</strong> reference something specific from her profile or story</div></div>
+      <div class="rule-row"><div class="rule-icon"><i class="ti ti-check" aria-hidden="true"></i></div><div class="rule-text"><strong>Always</strong> end with a question or a statement that invites reply</div></div>
+    </div>
+
+    <div class="script-label">Cold DM — someone you don't know</div>
+    <div class="script">"Okay your [specific post/story] actually made me laugh — do you actually [thing she posted about] or was that a one-time thing?"</div>
+
+    <div class="script-label">Mutual follow — someone who follows you back</div>
+    <div class="script">"I feel like we've been mutuals forever and never actually talked. What are you up to these days?"</div>
+
+    <div class="script-label">Story reply — easiest opener</div>
+    <div class="script">React to her story with a genuine one-liner that shows you actually watched it. Then let her respond. Don't force it further in the first message.</div>
+
+    <div class="script-label">Moving from DMs to real life</div>
+    <div class="script">"We've been talking for a while — we should actually meet up. You free this week?"</div>
+    <p style="font-size:13px; color:var(--color-text-secondary); margin-top:6px; line-height:1.6;">Don't ask "would you want to hangout sometime maybe?" — vague and weak. Be specific and direct.</p>
+
+    <button class="ask-btn" onclick="sendPrompt('Write me a custom DM opener for a girl I follow who posts about fitness and travel')">Generate a custom opener ↗</button>
+  </div>
+
+  <div id="tab-public" class="section">
+    <div class="card">
+      <span class="badge b-teal">Everyday life — the most underrated place</span>
+      <p class="card-title">Coffee shops, malls, transit, events</p>
+      <p class="card-sub">Most guys never approach in everyday life because there's no "social excuse" to talk. That's exactly why it works — you stand out immediately just by doing it.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge b-purple">The situational opener</span>
+      <p class="card-sub">Comment on something happening around you — never a cold compliment out of nowhere. Make it feel like you would have said it to anyone standing there.</p>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Find something real to comment on in the environment</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Say it casually — not like a rehearsed line</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Let the conversation breathe — don't rush to get her number</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">If there's genuine connection, make the move before you leave</div></div>
+    </div>
+
+    <div class="script-label">Coffee shop</div>
+    <div class="script">"What are you working on?" or "Is that actually good?" (about her drink) → conversation → "Hey I have to get back to it but you seem cool — can I get your number?"</div>
+
+    <div class="script-label">General public — direct</div>
+    <div class="script">"Hey, I know this is random but I thought you were cute and I'm not the kind of person who lets those moments pass. I'm Bhavan."</div>
+
+    <div class="script-label">If she seems busy or in a rush</div>
+    <div class="script">"I can see you're in a rush — I'll make this quick. I think you're attractive and I'd love to take you out sometime. Here's my number." → hand her your contact</div>
+
+    <button class="ask-btn" onclick="sendPrompt('How do I read signals to know if a woman is open to being approached in public?')">How to read the signals ↗</button>
+  </div>
+
+  <div id="tab-tracker" class="section">
+    <div class="grid2">
+      <div class="metric"><div class="metric-label">Approaches this week</div><div class="metric-val" id="total">0</div></div>
+      <div class="metric"><div class="metric-label">Daily goal</div><div class="metric-val">3</div></div>
+      <div class="metric"><div class="metric-label">Numbers gotten</div><div class="metric-val" id="numbers">0</div></div>
+      <div class="metric"><div class="metric-label">Streak</div><div class="metric-val" id="streak">0 🔥</div></div>
+    </div>
+
+    <p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:1rem;">Track every approach — good or bad. The goal right now is reps, not results.</p>
+
+    <div id="bars"></div>
+
+    <div style="display:flex; gap:8px; margin-top:1rem;">
+      <button class="ask-btn" style="flex:1" onclick="logApproach()">+ Log approach</button>
+      <button class="ask-btn" style="flex:1" onclick="logNumber()">+ Got her number</button>
+    </div>
+
+    <hr class="divider">
+
+    <p style="font-size:14px; font-weight:500; margin-bottom:12px;">Today's habits</p>
+    <ul class="checklist">
+      <li onclick="toggleCheck(this)"><div class="chk"></div>Ran the mindset check before leaving the house</li>
+      <li onclick="toggleCheck(this)"><div class="chk"></div>Made eye contact and smiled at someone attractive</li>
+      <li onclick="toggleCheck(this)"><div class="chk"></div>Started at least one conversation</li>
+      <li onclick="toggleCheck(this)"><div class="chk"></div>Sent at least one DM</li>
+      <li onclick="toggleCheck(this)"><div class="chk"></div>Didn't self-reject before approaching</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  let approaches = [0,0,0,0,0,0,0];
+  let numbers = 0;
+  const todayIdx = (new Date().getDay() + 6) % 7;
+
+  function renderBars() {
+    const max = Math.max(...approaches, 3);
+    document.getElementById('bars').innerHTML = days.map((d,i) => `
+      <div class="bar-row">
+        <span class="bar-day">${d}</span>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(approaches[i]/max*100)}%"></div></div>
+        <span class="bar-num">${approaches[i]}</span>
+      </div>
+    `).join('');
+    document.getElementById('total').textContent = approaches.reduce((a,b)=>a+b,0);
+    document.getElementById('numbers').textContent = numbers;
+    const streak = approaches.slice(0, todayIdx+1).reverse().findIndex(c=>c===0);
+    document.getElementById('streak').textContent = (streak === -1 ? todayIdx+1 : streak) + ' 🔥';
+  }
+
+  function logApproach() { approaches[todayIdx]++; renderBars(); }
+  function logNumber() { numbers++; document.getElementById('numbers').textContent = numbers; }
+
+  function toggleCheck(el) { el.querySelector('.chk').classList.toggle('done'); }
+
+  function switchTab(name, e) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    e.target.classList.add('active');
+  }
+
+  renderBars();
+</script>
